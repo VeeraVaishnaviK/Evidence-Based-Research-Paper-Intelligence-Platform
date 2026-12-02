@@ -79,6 +79,19 @@ async def health_check():
         error=None
     )
 
+
+@app.post("/api/system/reindex", response_model=APIResponse[Dict[str, Any]])
+async def reindex_all_vectors():
+    """Rebuild FAISS vector index from stored chunk embeddings (re-embeds if missing)."""
+    from backend.services.embedding_service import get_vector_store
+    vs = get_vector_store()
+    count = vs.rebuild_from_storage()
+    return APIResponse(
+        success=True,
+        data={"reindexed_vectors": count},
+        error=None
+    )
+
 # Dashboard stats endpoint
 @app.get("/api/dashboard/stats", response_model=APIResponse[DashboardStats])
 async def get_dashboard_stats():

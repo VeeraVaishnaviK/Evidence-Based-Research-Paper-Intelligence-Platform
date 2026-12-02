@@ -34,6 +34,8 @@ export const api = {
   // System & Dashboard
   getHealth: () => apiClient.get("/health"),
   getDashboardStats: () => apiClient.get("/dashboard/stats"),
+  reindexVectors: () => apiClient.post("/system/reindex"),
+  clearHistory: () => apiClient.delete("/history"),
 
   // Papers & Upload
   uploadPapers: (formData, onProgress) =>
