@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.pytest_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Local runtime data & large caches
+backend/logs/
+backend/models_cache/
+backend/uploads/*.pdf
+backend/data/papers.json
+backend/data/history.json
+backend/data/extracted_text/*
+backend/data/embeddings/*
+backend/data/indexes/*
+backend/data/reports/*
+!backend/uploads/.gitkeep
+!backend/data/extracted_text/.gitkeep
+!backend/data/embeddings/.gitkeep
+!backend/data/indexes/.gitkeep
+!backend/data/reports/.gitkeep
+
+# Test generated artifacts
+tests/data/*.pdf
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
