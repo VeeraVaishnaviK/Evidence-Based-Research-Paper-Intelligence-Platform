@@ -146,3 +146,9 @@ def append_history_item(item: Dict[str, Any]) -> None:
         # Keep latest 200 items
         history = history[:200]
         atomic_write_json(HISTORY_FILE, history)
+
+
+def clear_history() -> None:
+    """Clear all saved search and QA history."""
+    with _LOCK:
+        atomic_write_json(HISTORY_FILE, [])
