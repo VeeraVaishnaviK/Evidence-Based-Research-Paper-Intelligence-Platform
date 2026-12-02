@@ -162,10 +162,14 @@ class GapAnalysisResponseData(BaseModel):
     total_papers_analyzed: int
     gaps: List[ResearchGap]
     frequent_topics: List[Dict[str, Any]]
+    underrepresented_topics: List[Dict[str, Any]] = []
     common_algorithms: List[Dict[str, Any]]
     repeated_datasets: List[Dict[str, Any]]
     frequent_limitations: List[str]
     unexplored_combinations: List[Dict[str, Any]]
+    lda_topics: List[Dict[str, Any]] = []
+    named_entities: List[Dict[str, Any]] = []
+    topic_relationships: Dict[str, Any] = {"nodes": [], "edges": []}
 
 # Reports Schemas
 class GenerateReportRequest(BaseModel):
